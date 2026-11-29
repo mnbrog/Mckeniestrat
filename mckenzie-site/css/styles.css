@@ -168,6 +168,7 @@ p { margin: 0 0 1em; color: var(--ink); }
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 .brand img {
   height: 52px;
@@ -180,22 +181,23 @@ p { margin: 0 0 1em; color: var(--ink); }
   font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .nav-links a {
   display: block;
-  padding: 10px 14px;
+  padding: 10px 9px;
   border-radius: 999px;
   color: #dfe4f0;
-  font-size: 0.93rem;
+  font-size: 0.88rem;
   font-weight: 500;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -204,9 +206,21 @@ p { margin: 0 0 1em; color: var(--ink); }
   background: rgba(255,255,255,0.1);
   color: #fff;
 }
-.nav-links .btn--primary {
-  padding: 9px 20px;
-  margin-left: 6px;
+.nav-links .btn--primary,
+.nav-links .btn--schedule {
+  padding: 9px 16px;
+  margin-left: 4px;
+}
+/* Scheduling CTA: white pill so it reads as the primary action against the
+   navy header without competing with the teal Contact button. */
+.btn--schedule {
+  background: #fff;
+  color: var(--navy-900);
+}
+.nav-links .btn--schedule { color: var(--navy-900); }
+.nav-links .btn--schedule:hover {
+  background: var(--teal-pale);
+  color: var(--navy-900);
 }
 
 .nav-toggle {
@@ -225,7 +239,7 @@ p { margin: 0 0 1em; color: var(--ink); }
   border-radius: 2px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .nav-toggle { display: flex; }
   .nav-links {
     position: absolute;
@@ -241,7 +255,8 @@ p { margin: 0 0 1em; color: var(--ink); }
   }
   .nav-links.is-open { display: flex; }
   .nav-links a { padding: 12px 10px; }
-  .nav-links .btn--primary { margin-left: 0; text-align: center; }
+  .nav-links .btn--primary,
+  .nav-links .btn--schedule { margin-left: 0; text-align: center; }
   .site-header { position: sticky; }
   .nav-row { position: relative; }
 }
@@ -415,6 +430,14 @@ p { margin: 0 0 1em; color: var(--ink); }
 }
 .faq-body p { margin: 0 0 0.9em; }
 .faq-body ul { padding-left: 1.2em; }
+/* Links in answers need to look like links: the global rule strips color and
+   underline, which hides the phone and agency links in the policy answers. */
+.faq-body a {
+  color: var(--navy);
+  font-weight: 600;
+  border-bottom: 1px solid var(--teal);
+}
+.faq-body a:hover { color: var(--teal); }
 
 /* Stats (FLY page) */
 .stat-card {
