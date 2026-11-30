@@ -439,6 +439,17 @@ p { margin: 0 0 1em; color: var(--ink); }
 }
 .faq-body a:hover { color: var(--teal); }
 
+/* Practice Policies document block on the FAQ page */
+.policy-doc { padding: 32px; }
+.policy-doc h3 { margin-top: 1.7em; }
+.policy-doc p, .policy-doc li { color: var(--muted); }
+.policy-doc ul { padding-left: 1.2em; margin: 0 0 1em; }
+.policy-doc li { margin-bottom: 0.5em; }
+.policy-doc li strong { color: var(--navy-900); }
+@media (max-width: 620px) {
+  .policy-doc { padding: 22px; }
+}
+
 /* Stats (FLY page) */
 .stat-card {
   background: #fff;
