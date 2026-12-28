@@ -282,11 +282,12 @@ p { margin: 0 0 1em; color: var(--ink); }
 .hero--image .hero-photo {
   display: block;
   width: 100%;
-  max-width: 1800px;
+  /* Show the team photo whole, at the content width. The subjects stand
+     full-length from the very top of the frame to the floor, so any fixed-height
+     crop loses either their heads or the dog at their feet. */
+  max-width: var(--max-width);
   margin: 0 auto;
-  height: clamp(220px, 32vw, 420px);
-  object-fit: cover;
-  object-position: center 22%;
+  height: auto;
 }
 .hero--image .hero-inner {
   max-width: var(--max-width);
@@ -438,6 +439,11 @@ p { margin: 0 0 1em; color: var(--ink); }
   border-bottom: 1px solid var(--teal);
 }
 .faq-body a:hover { color: var(--teal); }
+/* Sub-headings inside a long answer, e.g. the Notice of Privacy Practices */
+.faq-body h4 { margin: 1.6em 0 0.5em; font-size: 1.05rem; }
+.faq-body ol { padding-left: 1.3em; }
+.faq-body li { margin-bottom: 0.5em; }
+.faq-body li strong { color: var(--navy-900); }
 
 /* Practice Policies document block on the FAQ page */
 .policy-doc { padding: 32px; }
